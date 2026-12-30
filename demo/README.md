@@ -1,9 +1,7 @@
 # Live demo — watch the agent get smarter, one chapter at a time
 
-**▶ Live Demo: [data-agent-live-demo.azurewebsites.net](https://data-agent-live-demo.azurewebsites.net)** — hosted on Azure App Service, with **real live Cloud runs** (Local hidden; Replay always available as fallback).
-
 ```bash
-python demo/serve.py          # run it locally too — then open http://localhost:8000
+python demo/serve.py          # run it locally — then open http://localhost:8000
 ```
 
 Deploy your own copy of the live backend with [`deploy_backend_azure.sh`](deploy_backend_azure.sh);

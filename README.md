@@ -13,8 +13,6 @@ Ask a question in plain English. The agent finds the relevant schema, plans a qu
 [![CI](https://github.com/chanderbhanu096/data-agent-from-scratch/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-### [Open the live demo](https://data-agent-live-demo.azurewebsites.net)
-
 </div>
 
 ---
@@ -50,15 +48,15 @@ Text-to-SQL is useful here because most behavior is objectively testable. A gene
 
 The demo runs the same question through four versions of the agent, one after another: the plain loop, plan/verify/repair, schema retrieval, and retrieved few-shot examples.
 
-[![Data Agent demo comparison](assets/demo-comparison.png)](https://data-agent-live-demo.azurewebsites.net)
+![Data Agent demo comparison](assets/demo-comparison.png)
 
 The receipts under each answer come from the tracing layer: steps, tokens, grounded status, stop reason, and cost when the provider reports it.
 
 A useful failure case is a question the warehouse cannot actually answer. The taxi data contains vendor IDs, but no driver identities. The plain loop can still drift into a vendor-level answer; the verified agent checks the request against the available data and refuses the unsupported conclusion.
 
-[![Data Agent guardrail comparison](assets/demo-guardrail.png)](https://data-agent-live-demo.azurewebsites.net)
+![Data Agent guardrail comparison](assets/demo-guardrail.png)
 
-The hosted page can replay captured **real runs** without making a new model call. When a live backend is available, the same UI can call the cloud or local agent instead. The fallback is explicit rather than pretending a recorded response is live. See [`demo/`](demo/) for the implementation.
+The demo page can replay captured **real runs** without making a new model call. When a live backend is available, the same UI can call the cloud or local agent instead. The fallback is explicit rather than pretending a recorded response is live. See [`demo/`](demo/) for the implementation.
 
 ---
 
